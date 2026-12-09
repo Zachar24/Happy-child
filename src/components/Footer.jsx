@@ -58,7 +58,7 @@ const socials = [
 export default function Footer({ onNavigate }) {
   return (
     <footer className="bg-gradient-to-r from-blue-700 via-fuchsia-800 to-pink-700 pt-10 pb-6 text-white">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-4 sm:px-6 md:flex-row md:items-start md:justify-between md:gap-10">
+      <div className="mx-auto grid max-w-6xl flex-col items-start gap-8 px-4 sm:px-6 md:flex-row md:items-start md:justify-between md:gap-10">
         <div className="md:w-80 md:shrink-0">
           <p className="flex items-center gap-2 font-bold">
             <span>
@@ -111,9 +111,10 @@ export default function Footer({ onNavigate }) {
           </div>
         </div>
 
-        <div className="md:w-56 md:shrink-0">
+        
+        <div className="col-span-2 md:w-56 md:shrink-0">
           <h3 className="font-semibold">Мы в соцсетях</h3>
-          <div className="mt-3 space-y-2">
+          <div className="mt-3 grid gap-2">
             {socials.map((s) => (
               <a
                 key={s.label}
