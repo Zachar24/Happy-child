@@ -228,7 +228,7 @@ export default function About({ onNavigate }) {
           </p>
         </div>
         <button
-          onClick={() => onNavigate('community')}
+          onClick={() => onNavigate('register')}
           className="mt-8 px-3 py-2 text-sm sm:px-4 sm:text-base bg-gradient-to-r from-blue-500 to-pink-500 text-white rounded-xl hover:from-blue-600 hover:to-pink-600 shadow-md hover:shadow-lg transition-all"
         >
           Присоединиться к сообществу

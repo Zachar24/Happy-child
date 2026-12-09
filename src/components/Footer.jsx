@@ -72,7 +72,7 @@ export default function Footer({ onNavigate }) {
           </p>
         </div>
 
-        <div className="grid flex-col gap-8 md:flex-row md:gap-12">
+        <div className="flex flex-col gap-8 md:flex-row md:gap-12">
           
           {/* Блок навигации */}
           <div>
