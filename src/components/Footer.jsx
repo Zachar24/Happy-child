@@ -72,22 +72,26 @@ export default function Footer({ onNavigate }) {
           </p>
         </div>
 
-        <div>
-          <h3 className="font-semibold">Навигация</h3>
-          <ul className="mt-3 space-y-2 text-sm text-white/85">
-            {nav.map((n) => (
-              <li key={n.label}>
-                <button
-                  className="hover:text-white hover:underline"
-                  onClick={() => onNavigate(n.id)}
-                >
-                  {n.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <div className="flex flex-col gap-8 md:flex-row md:gap-12">
+          
+          {/* Блок навигации */}
+          <div>
+            <h3 className="font-semibold">Навигация</h3>
+            <ul className="mt-3 space-y-2 text-sm text-white/85">
+              {nav.map((n) => (
+                <li key={n.label}>
+                  <button
+                    className="hover:text-white hover:underline"
+                    onClick={() => onNavigate(n.id)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
 
+          {/* Блок контактов */}
           <div>
             <h3 className="font-semibold">Контакты</h3>
             <ul className="mt-3 space-y-2 text-sm text-white/85">
@@ -96,13 +100,16 @@ export default function Footer({ onNavigate }) {
               </li>
               <li className="flex items-center gap-2">
                 <Phone />
-                <a href="tel:+79653393247" className="hover:text-white">+7 (965) 339-32-47</a>
+                <a href="tel:+79653393247" className="hover:text-white">
+                  +7 (965) 339-32-47
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin /> г. Москва, Измайловский бул., 19
               </li>
             </ul>
           </div>
+        </div>
 
         <div className="md:w-56 md:shrink-0">
           <h3 className="font-semibold">Мы в соцсетях</h3>
