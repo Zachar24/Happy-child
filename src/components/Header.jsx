@@ -94,23 +94,22 @@ export default function Header({ page, onNavigate, user, onLogout }) {
         </div>
       </div>
 
-      {/* Мобильная навигация */}
-      <nav className="flex justify-center gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 md:hidden">
-        {navItems.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => onNavigate(item.id)}
-            className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs transition ${
-              page === item.id
-                ? 'bg-white/10 font-semibold text-white'
-                : 'text-slate-300 hover:bg-white/5'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </nav>
+        <nav className="flex justify-center gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 md:hidden">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onNavigate(item.id)}
+              className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs transition \${
+                page === item.id
+                  ? 'bg-white/10 font-semibold text-white'
+                  : 'text-slate-300 hover:bg-white/5'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
     </header>
   );
 }
