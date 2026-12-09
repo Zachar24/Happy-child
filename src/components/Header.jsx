@@ -95,7 +95,7 @@ export default function Header({ page, onNavigate, user, onLogout }) {
       </div>
 
       {/* Мобильная навигация */}
-      <nav className="flex gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 md:hidden">
+      <nav className="flex justify-center gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 md:hidden">
         {navItems.map((item) => (
           <button
             key={item.id}
