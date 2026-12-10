@@ -22,6 +22,15 @@ const Lock = ({ c = 'h-4 w-4' }) => (
   </svg>
 );
 
+const Smile = ({ c = 'h-4 w-4' }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+    <line x1="9" y1="9" x2="9.01" y2="9" />
+    <line x1="15" y1="9" x2="15.01" y2="9" />
+  </svg>
+);
+
 const Check = ({ c = 'h-3.5 w-3.5' }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}>
     <path d="M20 6 9 17l-5-5" />
@@ -65,6 +74,8 @@ export default function Register({ onNavigate, onAuth }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [childName, setChildName] = useState('');
+  const [childAge, setChildAge] = useState('');
   const [error, setError] = useState('');
 
   const hasLetter = /[a-zA-Zа-яА-ЯёЁ]/.test(password);
@@ -80,7 +91,10 @@ export default function Register({ onNavigate, onAuth }) {
     if (!passwordOk) return setError('Пароль: минимум 8 символов, буквы и цифры');
     if (!agreed) return setError('Примите пользовательское соглашение');
 
-    const res = register(name, email, password);
+    const res = register(name, email, password, {
+      childName: childName.trim(),
+      childAge: childAge.trim(),
+    });
     if (!res.ok) return setError(res.error);
 
     onAuth();
@@ -89,7 +103,7 @@ export default function Register({ onNavigate, onAuth }) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-r from-blue-500 to-pink-500 p-4">
-      {/* Левая панель — фиксированная ширина */}
+      {/* Левая панель */}
       <div className="hidden w-[440px] shrink-0 rounded-2xl bg-[#12141c] p-8 lg:block">
         <div className="flex items-center gap-3">
           <img src="/Happy-child/logo.svg" alt="Счастливый ребёнок" className="h-10 w-10 rounded-lg" />
@@ -104,7 +118,7 @@ export default function Register({ onNavigate, onAuth }) {
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-slate-300">
           Статьи и чек-листы по адаптации, личный кабинет и сообщество
-          родителей и педагогов. Бесплатно, без скрытых платежей.
+          родителей. Бесплатно, без скрытых платежей.
         </p>
 
         <div className="mt-6 space-y-3">
@@ -112,27 +126,21 @@ export default function Register({ onNavigate, onAuth }) {
             <span className="text-pink-400"><ClipboardList /></span>
             <div>
               <p className="text-sm font-semibold text-white">Чек-листы адаптации</p>
-              <p className="text-xs text-slate-400">
-                По неделям: от первого дня до спокойных утров
-              </p>
+              <p className="text-xs text-slate-400">По неделям: от первого дня до спокойных утр</p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
             <span className="text-pink-400"><GraduationCap /></span>
             <div>
               <p className="text-sm font-semibold text-white">Ответы педагогов и психологов</p>
-              <p className="text-xs text-slate-400">
-                Задайте вопрос — получите совет специалиста
-              </p>
+              <p className="text-xs text-slate-400">Задайте вопрос — получите совет специалиста</p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
             <span className="text-pink-400"><Users /></span>
             <div>
               <p className="text-sm font-semibold text-white">Сообщество родителей</p>
-              <p className="text-xs text-slate-400">
-                Обсуждения, опыт и поддержка тех, кто уже прошёл это
-              </p>
+              <p className="text-xs text-slate-400">Обсуждения, опыт и поддержка тех, кто уже прошёл это</p>
             </div>
           </div>
         </div>
@@ -149,7 +157,6 @@ export default function Register({ onNavigate, onAuth }) {
         <p className="mt-6 text-xs text-slate-500">© 2026 Счастливый ребёнок</p>
       </div>
 
-      {/* Зазор между панелями */}
       <div className="hidden w-48 shrink-0 lg:block" />
 
       {/* Правая панель — форма регистрации */}
@@ -179,6 +186,7 @@ export default function Register({ onNavigate, onAuth }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ваше имя"
+                  maxLength="50"
                   className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
                 />
               </div>
@@ -193,6 +201,7 @@ export default function Register({ onNavigate, onAuth }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email"
+                  maxLength="100"
                   className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
                 />
               </div>
@@ -203,6 +212,7 @@ export default function Register({ onNavigate, onAuth }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Придумайте пароль"
+                  maxLength="100"
                   className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
                 />
                 <button
@@ -211,17 +221,7 @@ export default function Register({ onNavigate, onAuth }) {
                   className="text-zinc-400 hover:text-white"
                   aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
@@ -234,10 +234,34 @@ export default function Register({ onNavigate, onAuth }) {
               </p>
             </div>
 
+            <div>
+              <p className="mb-1.5 text-xs text-slate-400">О ребёнке (необязательно)</p>
+              <div className="mb-3 flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-3 focus-within:border-blue-500">
+                <span className="text-blue-400"><Smile /></span>
+                <input
+                  type="text"
+                  value={childName}
+                  onChange={(e) => setChildName(e.target.value)}
+                  placeholder="Имя ребенка"
+                  maxLength="50"
+                  className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
+                />
+              </div>
+              <div className="flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-3 focus-within:border-blue-500">
+                <span className="text-blue-400"><ClipboardList c="h-4 w-4" /></span>
+                <input
+                  type="text"
+                  value={childAge}
+                  onChange={(e) => setChildAge(e.target.value)}
+                  placeholder="Возраст, например: 3 года"
+                  maxLength="30"
+                  className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
+                />
+              </div>
+            </div>
+
             {error && (
-              <p className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-400">
-                {error}
-              </p>
+              <p className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-400">{error}</p>
             )}
 
             <label className="flex items-start gap-2 text-xs text-slate-300">
