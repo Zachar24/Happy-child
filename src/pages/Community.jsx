@@ -9,6 +9,19 @@ const IconEye = () => (
   </svg>
 );
 
+const IconPlay = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+    <path d="M8 5.5v13a1 1 0 0 0 1.54.84l9.2-6.5a1 1 0 0 0 0-1.68l-9.2-6.5A1 1 0 0 0 8 5.5Z" />
+  </svg>
+);
+
+const IconPause = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+    <rect x="6" y="4" width="4" height="16" rx="1.5" />
+    <rect x="14" y="4" width="4" height="16" rx="1.5" />
+  </svg>
+);
+
 function AudioPlayer({ title, desc, src }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -36,10 +49,10 @@ function AudioPlayer({ title, desc, src }) {
         <button
           type="button"
           onClick={toggle}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-pink-500 text-white shadow-md transition-all hover:shadow-lg"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-500 text-white shadow-md transition-all hover:bg-sky-400"
           aria-label={playing ? 'Пауза' : 'Слушать'}
         >
-          {playing ? '⏸' : '▶'}
+          {playing ? <IconPause /> : <IconPlay />}
         </button>
         <div>
           <p className="text-sm font-semibold text-white">{title}</p>

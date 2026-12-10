@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { articles } from '../data/articles';
 
-const IconEye = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-    <circle cx="12" cy="12" r="3" />
+const IconPlay = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+    <path d="M8 5.5v13a1 1 0 0 0 1.54.84l9.2-6.5a1 1 0 0 0 0-1.68l-9.2-6.5A1 1 0 0 0 8 5.5Z" />
+  </svg>
+);
+
+const IconPause = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+    <rect x="6" y="4" width="4" height="16" rx="1.5" />
+    <rect x="14" y="4" width="4" height="16" rx="1.5" />
   </svg>
 );
 
@@ -36,10 +42,10 @@ function AudioPlayer({ title, desc, src }) {
           <button
             type="button"
             onClick={toggle}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-pink-500 text-white shadow-md transition-all hover:shadow-lg"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-500 text-white shadow-md transition-all hover:bg-sky-400"
             aria-label={playing ? 'Пауза' : 'Слушать'}
           >
-            {playing ? '⏸' : '▶'}
+            {playing ? <IconPause /> : <IconPlay />}
           </button>
           <div>
             <p className="text-sm font-semibold text-white">{title}</p>
@@ -107,18 +113,6 @@ export default function Article({ articleId, onNavigate }) {
           ))}
 
           <AudioPlayer title={article.audio} desc={article.audioDesc} src={article.src} />
-
-          <div className="flex items-center justify-between border-t border-zinc-800 pt-4">
-            <button
-              type="button"
-              className="rounded-full border border-zinc-700 px-4 py-1.5 text-xs text-slate-300 transition hover:border-pink-500 hover:text-pink-400"
-            >
-              ♥ 0
-            </button>
-            <span className="flex items-center gap-1.5 text-xs text-slate-500">
-              <IconEye /> {article.views ?? 0} просмотров
-            </span>
-          </div>
         </div>
       </article>
     </div>
