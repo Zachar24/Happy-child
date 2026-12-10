@@ -1,5 +1,13 @@
 import { useRef, useState } from 'react';
 import { articles } from '../data/articles';
+import { useArticleStats } from '../hooks/useArticleStats';
+
+const IconEye = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-slate-400">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
 
 function AudioPlayer({ title, desc, src }) {
   const audioRef = useRef(null);
@@ -42,6 +50,54 @@ function AudioPlayer({ title, desc, src }) {
   );
 }
 
+function ArticleCard({ article, onOpenArticle }) {
+  const { likes, liked, views, toggleLike } = useArticleStats(article.id);
+
+  return (
+    <article className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-zinc-600 sm:p-6">
+      <div className="flex items-start gap-4">
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${article.bg} text-lg`}>
+          {article.icon}
+        </span>
+        <div>
+          <h2 className="text-lg font-bold text-white sm:text-xl">{article.title}</h2>
+          <p className="mt-1 text-xs text-slate-500">{article.meta}</p>
+          <p className="mt-2 text-sm text-slate-300">{article.text[0]}</p>
+          <button
+            type="button"
+            onClick={() => onOpenArticle(article.id)}
+            className="mt-3 text-xs font-semibold text-pink-500 hover:text-pink-400"
+          >
+            Читать статью →
+          </button>
+        </div>
+      </div>
+
+      <AudioPlayer title={article.audio} desc={article.audioDesc} src={article.audio} />
+
+      <div className="mt-4 flex items-center justify-between border-t border-zinc-800 pt-3">
+        <button
+          type="button"
+          onClick={toggleLike}
+          className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition ${
+            liked
+              ? 'border-pink-500/60 bg-pink-500/10 text-pink-400'
+              : 'border-zinc-700 text-slate-400 hover:border-pink-500/40 hover:text-pink-400'
+          }`}
+          aria-label={liked ? 'Убрать лайк' : 'Поставить лайк'}
+        >
+          <span className={liked ? 'text-pink-500' : ''}>{liked ? '♥' : '♡'}</span>
+          {likes}
+        </button>
+
+        <span className="flex items-center gap-1.5 text-xs text-slate-400">
+          <IconEye /> {views} просмотров
+        </span>
+      </div>
+    </article>
+  );
+}
+
 export default function Community({ onOpenArticle, onNavigate }) {
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -56,36 +112,7 @@ export default function Community({ onOpenArticle, onNavigate }) {
 
       <section className="mt-10 space-y-6">
         {articles.map((a) => (
-          <article
-            key={a.id}
-            className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-zinc-600 sm:p-6"
-          >
-            <div className="flex items-start gap-4">
-              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${a.bg} text-lg`}>
-                {a.icon}
-              </span>
-              <div>
-                <h2 className="text-lg font-bold text-white sm:text-xl">{a.title}</h2>
-                <p className="mt-1 text-xs text-slate-500">{a.meta}</p>
-                <p className="mt-2 text-sm text-slate-300">{a.text[0]}</p>
-                <button
-                  type="button"
-                  onClick={() => onOpenArticle(a.id)}
-                  className="mt-3 text-xs font-semibold text-pink-500 hover:text-pink-400"
-                >
-                  Читать статью →
-                </button>
-              </div>
-            </div>
-
-            <AudioPlayer title={a.audio} desc={a.audioDesc} src={a.src} />
-
-            <div className="mt-4 border-t border-zinc-800 pt-3">
-              <button type="button" className="text-xs text-slate-400 transition hover:text-pink-400">
-                ♥ Нравится
-              </button>
-            </div>
-          </article>
+          <ArticleCard key={a.id} article={a} onOpenArticle={onOpenArticle} />
         ))}
       </section>
 
